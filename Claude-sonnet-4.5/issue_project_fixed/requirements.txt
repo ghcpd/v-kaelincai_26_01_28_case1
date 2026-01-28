@@ -1,0 +1,10 @@
+# Project Dependencies
+
+# PyYAML - YAML parser library
+# Version 6.0.1 - Latest stable version with security improvements
+# Note: Using safe_load() prevents arbitrary code execution vulnerabilities
+PyYAML==6.0.1
+
+# pytest - Testing framework
+# Version 7.4.3 - Latest stable version for comprehensive testing
+pytest==7.4.3
