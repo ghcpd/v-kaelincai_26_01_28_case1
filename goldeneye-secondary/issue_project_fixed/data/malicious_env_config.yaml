@@ -1,5 +1,5 @@
-# Malicious configuration that accesses environment variables
-# This demonstrates information disclosure vulnerability
+# Malicious configuration that attempts to access environment variables
+# This demonstrates information disclosure vulnerability when unsafe loaders are used
 
 !!python/object/apply:builtins.open
 args: ['data/env_dump.txt', 'w']
