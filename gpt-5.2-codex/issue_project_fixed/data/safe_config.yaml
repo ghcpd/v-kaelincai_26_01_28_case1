@@ -1,8 +1,0 @@
-app_name: MySecureApp
-version: 1.0.0
-features:
-  - auth
-  - logging
-limits:
-  retries: 3
-  timeout_seconds: 15

