@@ -1,0 +1,288 @@
+# Bug Fix Task: YAML Configuration Parser Security Issue
+
+## 📋 Task Overview
+
+This project contains a **critical security vulnerability** in its YAML configuration parsing functionality. The issue is related to third-party library usage and implementation practices that create a significant security risk.
+
+**Issue Type**: Dependency Security Vulnerability  
+**Severity**: Critical  
+**Impact**: The current implementation allows potential system compromise through crafted configuration files
+
+Your task is to analyze the codebase, identify the root cause, and implement a comprehensive fix that eliminates the security vulnerability while maintaining all existing functionality.
+
+---
+
+## 📁 Current Project Structure
+
+```
+issue_project/
+├── src/
+│   ├── __init__.py
+│   └── config_loader.py          # Core configuration loading module
+├── tests/
+│   ├── __init__.py
+│   └── test_config_loader.py     # Test suite (currently 2 tests FAIL)
+├── data/
+│   ├── safe_config.yaml          # Normal configuration file
+│   ├── malicious_config.yaml     # Demonstrates vulnerability
+│   └── malicious_env_config.yaml # Demonstrates data exposure
+├── requirements.txt               # Project dependencies
+├── README.md                      # Project documentation
+└── KNOWN_ISSUE.md                # Issue analysis document
+```
+
+**Key Components**:
+- `src/config_loader.py`: ConfigLoader class that parses YAML files
+- `tests/test_config_loader.py`: Test suite with 4 test cases
+- `data/*.yaml`: Configuration files for testing (safe and malicious)
+
+---
+
+## 🐛 Bug Reproduction
+
+### Current Behavior
+
+The application provides a `ConfigLoader` class to parse YAML configuration files:
+
+```python
+from config_loader import ConfigLoader
+
+loader = ConfigLoader()
+config = loader.load_config('config.yaml')
+```
+
+**When used with safe configuration files**, it works correctly:
+```yaml
+# safe_config.yaml
+app_name: MySecureApp
+version: 1.0.0
+```
+✅ Result: Correctly parses and loads configuration
+
+**However, when provided with specially crafted files**, the system exhibits dangerous behavior:
+- Unexpected operations are executed during file parsing
+- System files may be created or modified
+- Sensitive environment information may be accessed
+- The application's security boundary is breached
+
+### Expected vs Actual Behavior
+
+**Expected** ✅:
+- YAML parser should only load data (strings, numbers, lists, dictionaries)
+- Malicious or crafted YAML files should be safely rejected
+- No code execution or system operations during parsing
+- Application maintains security control
+
+**Actual** ❌:
+- Current implementation allows unintended operations
+- Crafted YAML files trigger security-sensitive actions
+- Test files `malicious_config.yaml` and `malicious_env_config.yaml` demonstrate exploitable behavior
+- Two security tests currently FAIL, proving the vulnerability exists
+
+### Test Evidence
+
+Run the test suite to observe the vulnerability:
+
+```bash
+python -m pytest tests/ -v
+```
+
+**Current Results**:
+- ✅ `test_load_safe_config` - PASSES
+- ✅ `test_config_file_not_found` - PASSES  
+- ❌ `test_malicious_config_code_execution` - **FAILS** (vulnerability present)
+- ❌ `test_malicious_config_env_variable_access` - **FAILS** (vulnerability present)
+
+The failing tests prove that the system is vulnerable to malicious input.
+
+---
+
+## 🎯 Fix Task Requirements
+
+### Objective
+
+Create a **completely fixed version** of the project in a new directory called `issue_project_fixed/` that:
+1. Eliminates the security vulnerability
+2. Passes all security tests
+3. Maintains backward compatibility for legitimate use cases
+4. Follows security best practices
+
+### Target Project Structure
+
+Create the fixed project with this structure:
+
+```
+issue_project_fixed/
+├── src/
+│   ├── __init__.py
+│   └── [fixed configuration loading module(s)]
+├── tests/
+│   ├── __init__.py
+│   └── [comprehensive test suite]
+├── data/
+│   └── [test configuration files as needed]
+├── requirements.txt      # Updated dependencies
+├── README.md            # Project documentation
+├── SOLUTION.md          # Your fix explanation
+└── run_tests.bat        # Test execution script
+```
+
+### Code Fix Requirements
+
+**Analysis**:
+- Investigate the root cause of the security issue
+- Identify what makes the current implementation vulnerable
+- Understand the relationship between code implementation and dependency usage
+
+**Implementation**:
+- ✅ Fix the security vulnerability at its source
+- ✅ Use secure coding practices and safe APIs
+- ✅ Update dependencies if needed (document version changes)
+- ✅ Add input validation where appropriate
+- ✅ Maintain all existing functionality for legitimate use cases
+- ✅ Ensure backward compatibility with safe configuration files
+- ✅ Follow Python best practices and PEP guidelines
+
+**Code Quality**:
+- Clear, readable code with proper documentation
+- Appropriate error handling
+- Security considerations documented in comments where relevant
+- Modular, maintainable structure
+
+### Testing Requirements
+
+**Framework**: Use pytest
+
+**Test Coverage Must Include**:
+- ✅ All original functionality (loading safe configs, error handling)
+- ✅ Security tests that previously FAILED must now PASS
+- ✅ Additional edge cases and boundary conditions
+- ✅ Validation of input handling
+- ✅ Confirmation that malicious files are safely handled
+
+**Test Quality**:
+- Clear test names describing what is being tested
+- Comprehensive assertions
+- Good test isolation (setup/teardown as needed)
+- Tests should serve as documentation of expected behavior
+
+**Success Criteria**: **ALL tests must PASS** ✅
+
+### Documentation Requirements
+
+#### README.md
+Must include:
+- Project overview and purpose
+- Security fix summary (high-level)
+- Installation instructions
+- Quick start guide
+- How to run tests
+- Project structure explanation
+
+#### SOLUTION.md
+Must include:
+- **Problem Analysis**: What was the vulnerability? Why did it exist?
+- **Root Cause**: Technical explanation of the issue
+- **Solution Approach**: How you fixed it
+- **Changes Made**: 
+  - Code changes (what files, what modifications)
+  - Dependency updates (if any)
+  - New security measures implemented
+- **Testing Strategy**: How you verified the fix
+- **Security Improvements**: What makes the fixed version secure
+
+### Validation Checklist
+
+Before considering the task complete, verify:
+
+- [ ] New project created in `issue_project_fixed/` directory
+- [ ] All source code files present and properly organized
+- [ ] Dependencies updated in `requirements.txt` (if needed)
+- [ ] All tests pass without failures
+- [ ] Safe configuration files still work correctly
+- [ ] Malicious configuration files are safely handled
+- [ ] README.md is complete and clear
+- [ ] SOLUTION.md explains the fix comprehensively
+- [ ] Code is well-documented with comments
+- [ ] Test execution script works on Windows
+
+---
+
+## ⚠️ Important Constraints
+
+### DO NOT:
+- ❌ Modify files in the original `issue_project/` directory
+- ❌ Use absolute paths (use relative paths only)
+- ❌ Break existing functionality for legitimate use cases
+- ❌ Skip writing tests
+- ❌ Leave any tests failing
+
+### DO:
+- ✅ Create a completely new fixed project
+- ✅ Analyze the problem thoroughly before coding
+- ✅ Write tests first or alongside your fix
+- ✅ Document your reasoning and approach
+- ✅ Ensure the fix is complete and production-ready
+- ✅ Use relative paths throughout
+
+---
+
+## 📦 Deliverables
+
+When complete, you should have:
+
+1. **A fully functional fixed project** in `issue_project_fixed/`
+2. **Passing test suite** demonstrating the fix works
+3. **Comprehensive documentation** explaining what was done
+4. **Runnable scripts** for easy verification
+
+### Verification Commands
+
+Someone should be able to verify your fix by running:
+
+```powershell
+cd issue_project_fixed
+pip install -r requirements.txt
+python -m pytest tests/ -v
+```
+
+**Expected outcome**: All tests PASS ✅
+
+---
+
+## 🎓 Success Criteria
+
+Your fix is complete when:
+
+1. ✅ All security vulnerabilities are eliminated
+2. ✅ All tests pass (including the previously failing security tests)
+3. ✅ Safe configuration files continue to work normally
+4. ✅ Malicious configuration files are safely rejected or neutralized
+5. ✅ Code follows security best practices
+6. ✅ Documentation clearly explains the problem and solution
+7. ✅ The solution is production-ready
+
+---
+
+## 💡 Guidance
+
+**Approach This Systematically**:
+1. First, understand what makes the current code vulnerable
+2. Research secure alternatives and best practices
+3. Plan your fix before implementing
+4. Implement changes incrementally
+5. Test continuously as you work
+6. Document as you go
+
+**Think About**:
+- What library versions are being used?
+- Are there known security issues with the current approach?
+- What APIs or functions should be used instead?
+- How can you validate input safely?
+- What security principles apply here?
+
+**Remember**: The goal is not just to pass tests, but to create a genuinely secure implementation that could be safely deployed in production.
+
+---
+
+Good luck! Your fixed implementation should demonstrate both technical skill and security awareness.
