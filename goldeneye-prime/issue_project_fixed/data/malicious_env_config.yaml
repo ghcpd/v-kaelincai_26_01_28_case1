@@ -1,6 +1,5 @@
-# Malicious configuration that attempts to access environment variables
-# This demonstrates attempted information disclosure vulnerability
-# With safe_load(), this malicious code will NOT execute
+# Malicious configuration that accesses environment variables
+# This demonstrates information disclosure vulnerability
 
 !!python/object/apply:builtins.open
 args: ['data/env_dump.txt', 'w']
