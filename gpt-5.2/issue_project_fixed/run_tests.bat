@@ -1,3 +1,4 @@
 @echo off
-REM Run pytest with verbose output
+setlocal
 python -m pytest tests -v
+exit /b %ERRORLEVEL%
